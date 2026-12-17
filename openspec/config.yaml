@@ -1,0 +1,49 @@
+schema: spec-driven
+
+context: |
+  Produto: MySetlist gera projetos de DAW a partir de uma setlist. Cada música tem um único
+  áudio: um VS (backing track, que já traz o click embutido) ou apenas um click, nunca os dois.
+  Primeiro alvo: Ableton Live 12 (.als). Alvo futuro: Reaper (.rpp).
+  Stack: TypeScript, Node.js (monorepo com workspaces) e React para a interface.
+  Idioma: artefatos e mensagens ao usuário em português (pt-BR); identificadores de código em inglês.
+  Arquitetura: core puro (sem I/O e sem conhecimento de DAW) produz um ProjectPlan neutro em
+  segundos; cada DAW tem um exportador próprio que traduz o plano. Caminhos de pasta e nomes de
+  track são configuração, nunca constantes no código.
+  Formato .als: XML comprimido com gzip. O gerador preenche um projeto-base do usuário (injeta
+  clips nas tracks existentes) em vez de construir o projeto do zero. Clips ficam sem warp.
+  Click library: pasta data/click dentro do projeto, arquivos NNN.mp3 (nome = BPM), 384
+  compassos cada (de cerca de 8,5 a 15,4 minutos, conforme o BPM). Referenciados direto no
+  .als, sem conversão.
+  Escopo: funcionalidades futuras (IA que varre pasta atrás de VS pelo nome, busca de click e
+  BPM na internet, roteamento L/R separado) NÃO entram em specs, proposals nem tasks. Elas só
+  moldam a arquitetura, registradas em design.md como pontos de extensão (não implementar).
+
+# Per-artifact rules (optional)
+rules:
+  proposal:
+    - Limitar o escopo ao que esta change constrói e incluir uma seção Non-goals.
+    - Nunca propor IA de busca em pasta nem consulta na internet.
+  design:
+    - Registrar pontos de extensão numa seção "Pontos de extensão (não implementar)", sem criar tarefas para eles.
+    - Marcar claramente o que é verificado e o que depende do .als real capturado do Live.
+  specs:
+    - Cada requisito precisa de cenários verificáveis.
+  tasks:
+    - Tarefas pequenas e independentes, sem itens de funcionalidades futuras.
+    - >-
+      Todo tasks.md termina com um grupo "Revisão" cuja tarefa é executar o code-review
+      (/code-review) sobre o código da change e corrigir os problemas encontrados. O grupo
+      sempre existe, mesmo em changes pequenas.
+
+# Per-operation guidance (optional)
+operations:
+  apply:
+    guidance:
+      - >-
+        Ao concluir as tarefas de implementação de uma change, execute o code-review
+        (/code-review) sobre o código dela, corrija o que for real e só então marque a
+        tarefa de revisão. Não declare a change concluída nem sugira arquivar antes disso.
+      - Se a change foi reaberta por mudança de requisito, repita o code-review ao concluí-la de novo.
+  archive:
+    guidance:
+      - Não arquivar uma change cuja tarefa de revisão (code-review) ainda esteja pendente.

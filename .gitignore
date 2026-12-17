@@ -1,0 +1,6 @@
+node_modules
+dist
+*.tsbuildinfo
+
+# Saída gerada pelos testes manuais no Live
+data/saida-teste/

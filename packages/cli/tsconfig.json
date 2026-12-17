@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@mysetlist/core": ["../core/src/index.ts"],
+      "@mysetlist/inputs": ["../inputs/src/index.ts"],
+      "@mysetlist/exporter-ableton": ["../exporter-ableton/src/index.ts"],
+      "@mysetlist/engine": ["../engine/src/index.ts"]
+    }
+  },
+  "include": ["src", "test"]
+}
